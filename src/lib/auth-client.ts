@@ -13,11 +13,6 @@ export const authClient = createAuthClient({
   ],
 });
 
-/** Only addresses on this website, so a link cannot send people somewhere else after login. */
-export function safeNext(next: string | null | undefined) {
-  return next && /^\/(?![/\\])/.test(next) ? next : '/dashboard';
-}
-
 /** A full page load, so every part of the page sees the new login state. */
 export const goTo = (path: string) => window.location.assign(path);
 
