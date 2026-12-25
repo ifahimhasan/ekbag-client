@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-instrument), var(--font-bengali), system-ui, sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 35rem;
+  --breakpoint-md: 50rem;
+  --breakpoint-lg: 66.25rem;
+  --breakpoint-xl: 80rem;
+
+  /* Text and surfaces */
+  --color-ink: #161a23;
+  --color-slate: #535b6a;
+  --color-line: #e2e5ea;
+  --color-edge: #cdd2da;
+  --color-fog: #f5f6f8;
+
+  /* Each color has one job */
+  --color-act: #cf1f3a; /* press this next */
+  --color-act-dark: #b01630;
+  --color-rose: #fdedef;
+  --color-rose-ink: #8e1229;
+  --color-safe: #0b7467; /* match, ready, done */
+  --color-safe-soft: #e2f4ef;
+  --color-safe-ink: #075a50;
+  --color-forest: #073a33;
+  --color-wait: #f5a524; /* pending, close to the date */
+  --color-wait-soft: #fff2d9;
+  --color-wait-ink: #8a5300;
+  --color-help: #2456c9; /* in progress, assistant */
+  --color-help-soft: #eaf0fe;
+  --color-help-ink: #1b4299;
+
+  /* Brand areas */
+  --color-wine: #4a0b19;
+  --color-wine-light: #6b1326;
+  --color-wine-line: #7a2a3b;
+  --color-wine-text: #f0c9d0;
+
+  --shadow-card: 0 1px 2px rgb(22 26 35 / 0.05);
+  --shadow-lift: 0 18px 36px -18px rgb(22 26 35 / 0.28);
+  --shadow-float: 0 24px 60px -28px rgb(22 26 35 / 0.35), 0 2px 6px rgb(22 26 35 / 0.05);
+  --shadow-pop: 0 20px 44px -14px rgb(22 26 35 / 0.35);
+  --shadow-dialog: 0 40px 90px -30px rgb(0 0 0 / 0.6);
+  --shadow-act: 0 1px 2px rgb(74 11 25 / 0.3), 0 8px 20px -8px rgb(207 31 58 / 0.6);
+
+  --animate-dash: dash 1s linear infinite;
+  --animate-fade: fade 0.18s ease-out;
+  --animate-rise: rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -9;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    line-height: 1.55;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid #7fa2f2;
+    outline-offset: 2px;
+  }
+}
+
+/* One heading scale for the whole site */
+@utility display {
+  font-size: clamp(2.625rem, 5.3vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.034em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+@utility heading {
+  font-size: clamp(2rem, 3.7vw, 2.875rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.026em;
+  word-spacing: 0.04em;
+  text-wrap: balance;
+}
+@utility heading-sm {
+  font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+@utility title {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+@utility lead {
+  margin-top: 1rem;
+  max-width: 58ch;
+  font-size: 1.125rem;
+  color: var(--color-slate);
+}
+@utility page {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: 1.125rem;
+  @variant md {
+    padding-inline: 2rem;
+  }
+}
+@utility section {
+  padding-block: 3.25rem;
+  @variant md {
+    padding-block: 5.25rem;
+  }
+  @variant lg {
+    padding-block: 6.5rem;
+  }
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
