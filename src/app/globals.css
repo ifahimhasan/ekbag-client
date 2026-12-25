@@ -71,6 +71,10 @@
   * {
     min-width: 0;
   }
+  /* A grid without columns must never grow wider than the screen */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
