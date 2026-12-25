@@ -152,6 +152,35 @@
     padding-block: 6.5rem;
   }
 }
+@utility data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  & :is(th, td) {
+    padding: 0.8125rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 400;
+    text-align: left;
+    vertical-align: middle;
+  }
+  & thead th {
+    background: var(--color-fog);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-slate);
+  }
+  & tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  & .text-right {
+    text-align: right;
+  }
+  @media (width < 35rem) {
+    & :is(th, td) {
+      padding-inline: 0.75rem;
+    }
+  }
+}
 @utility no-scrollbar {
   scrollbar-width: none;
 }
