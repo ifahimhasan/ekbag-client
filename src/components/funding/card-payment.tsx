@@ -1,15 +1,16 @@
 'use client';
 
 import { CardCvcElement, CardExpiryElement, CardNumberElement, Elements, useElements, useStripe } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
-import type { StripeElementStyle } from '@stripe/stripe-js';
+import { loadStripe } from '@stripe/stripe-js/pure';
+import type { Stripe, StripeElementStyle } from '@stripe/stripe-js';
 import { Lock } from 'lucide-react';
-import { type FormEvent, type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { api, errorMessage } from '@/lib/api';
 import { taka } from '@/lib/format';
 import { Button } from '../ui/button';
 import { DialogActions } from '../ui/dialog';
 import { Note } from '../ui/note';
+import { Skeleton } from '../ui/states';
 
 const KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 let stripePromise: ReturnType<typeof loadStripe> | undefined;
@@ -112,12 +113,36 @@ function CardForm({ amount, name, onBack, onPaid }: Props) {
 }
 
 export function CardPayment(props: Props) {
-  const [stripe] = useState(() => (KEY ? getStripe().catch(() => null) : null));
-  if (!stripe) {
+  const [stripe, setStripe] = useState<Stripe | null>(null);
+  const [problem, setProblem] = useState(KEY ? '' : 'Payments are not set up on this website yet.');
+
+  useEffect(() => {
+    if (!KEY) return;
+    let open = true;
+    getStripe()
+      .then((loaded) => open && setStripe(loaded))
+      .catch(() => open && setProblem('The payment form did not load. Check your connection, then try again.'));
+    return () => {
+      open = false;
+    };
+  }, []);
+
+  if (problem || !stripe) {
     return (
-      <Note tone="wait" className="mt-5.5">
-        Payments are not set up on this website yet.
-      </Note>
+      <>
+        {problem ? (
+          <Note tone="wait" alert className="mt-5.5">
+            {problem}
+          </Note>
+        ) : (
+          <Skeleton className="mt-5.5 h-48" />
+        )}
+        <DialogActions>
+          <Button variant="outline" onClick={props.onBack}>
+            Back
+          </Button>
+        </DialogActions>
+      </>
     );
   }
   return (
