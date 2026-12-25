@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { Button } from './button';
 import { Chip } from './chip';
 
@@ -14,6 +15,8 @@ export function Pagination({ page, pages, total, limit, onChange }: Props) {
   if (pages < 2) return null;
   const first = Math.max(1, Math.min(page - 2, pages - 4));
   const numbers = Array.from({ length: Math.min(5, pages) }, (_, i) => first + i);
+  // A phone has room for three numbers, so keep the ones around the current page.
+  const middle = Math.min(Math.max(page, first + 1), first + numbers.length - 2);
 
   return (
     <nav aria-label="Pages" className="mt-6 flex flex-wrap items-center justify-between gap-3.5">
@@ -30,7 +33,7 @@ export function Pagination({ page, pages, total, limit, onChange }: Props) {
             selected={number === page}
             aria-current={number === page ? 'page' : undefined}
             aria-label={`Page ${number}`}
-            className="min-w-11 px-0"
+            className={cn('min-w-11 px-0', numbers.length > 3 && Math.abs(number - middle) > 1 && 'max-sm:hidden')}
             onClick={() => onChange(number)}
           >
             {number}

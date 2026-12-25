@@ -4,7 +4,7 @@ export function GroupBadge({ group, className }: { group: string; className?: st
   return (
     <span
       className={cn(
-        'grid size-14 shrink-0 place-items-center rounded-2xl bg-rose text-[21px] font-bold tracking-tight text-rose-ink',
+        'relative grid size-14 shrink-0 place-items-center rounded-2xl bg-rose text-[21px] font-bold tracking-tight text-rose-ink',
         className,
       )}
     >

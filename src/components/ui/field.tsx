@@ -3,7 +3,7 @@ import { type ComponentProps, type ReactNode, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 export const controlClass =
-  'min-h-12.5 w-full rounded-xl border border-[#bfc5cf] bg-white px-3.5 py-3 text-base font-normal text-ink placeholder:text-[#6b7382] hover:border-[#8c95a4] aria-invalid:border-act read-only:border-line read-only:bg-fog disabled:border-line disabled:bg-fog disabled:opacity-100';
+  'min-h-12.5 w-full rounded-xl border border-[#bfc5cf] bg-white px-3.5 py-3 text-base font-normal text-ink placeholder:text-[#6b7382] hover:border-[#8c95a4] aria-invalid:border-act [&[readonly]]:border-line [&[readonly]]:bg-fog disabled:border-line disabled:bg-fog disabled:opacity-100';
 
 const selectClass =
   'appearance-none bg-[linear-gradient(45deg,transparent_50%,#535b6a_50%),linear-gradient(135deg,#535b6a_50%,transparent_50%)] bg-[length:6px_6px,6px_6px] bg-[position:right_20px_center,right_14px_center] bg-no-repeat pr-10 disabled:bg-none';

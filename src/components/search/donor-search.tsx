@@ -11,6 +11,7 @@ import { plural } from '@/lib/format';
 import { DISTRICT_NAMES, upazilasOf } from '@/lib/geo';
 import { type DonorSearch as Search, useDonors } from '@/lib/queries';
 import { BLOOD_GROUPS, type Donor } from '@/lib/types';
+import { cn } from '@/lib/utils';
 import { SearchForm } from '../search-form';
 import { Avatar } from '../ui/avatar';
 import { Button } from '../ui/button';
@@ -138,7 +139,7 @@ export function DonorSearch() {
                   variant="outline"
                   aria-pressed={matching}
                   onClick={() => show(search, !matching)}
-                  className={matching ? 'border-safe text-safe' : undefined}
+                  className={cn('max-sm:shrink max-sm:whitespace-normal', matching && 'border-safe text-safe')}
                 >
                   {matching ? `Only ${search.bloodGroup}` : `Show all groups that can give to ${search.bloodGroup}`}
                 </Button>
