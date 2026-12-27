@@ -2,7 +2,7 @@
 
 import { CardCvcElement, CardExpiryElement, CardNumberElement, Elements, useElements, useStripe } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js/pure';
-import type { Stripe, StripeElementStyle } from '@stripe/stripe-js';
+import type { Stripe, StripeElementStyle, StripeError } from '@stripe/stripe-js';
 import { Lock } from 'lucide-react';
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { api, errorMessage } from '@/lib/api';
@@ -25,6 +25,16 @@ const style: StripeElementStyle = {
   base: { fontSize: '16px', color: '#161a23', '::placeholder': { color: '#6b7382' } },
   invalid: { color: '#b01630' },
 };
+
+/** A visitor can fix a card or a field. Anything else is ours to fix, so the details go to the console. */
+function paymentMessage(error: StripeError) {
+  if (error.type === 'card_error' || error.type === 'validation_error') return error.message ?? 'The card was not accepted';
+  console.error('Stripe:', error.type, error.message);
+  if (error.type === 'invalid_request_error' || error.type === 'authentication_error') {
+    return 'Card payments are not set up correctly on this website. Your card was not charged.';
+  }
+  return 'Stripe could not finish the payment. Please try again in a moment.';
+}
 
 /** Stripe draws the input itself, so it needs a frame that looks like our own fields. */
 const CardField = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -65,7 +75,7 @@ function CardForm({ amount, name, onBack, onPaid }: Props) {
       if (!id) {
         const { clientSecret } = await api<{ clientSecret: string }>('/fundings/intent', { method: 'POST', auth: true, body: { amount } });
         const result = await stripe.confirmCardPayment(clientSecret, { payment_method: { card: card!, billing_details: { name } } });
-        if (result.error) throw new Error(result.error.message ?? 'The card was not accepted');
+        if (result.error) throw new Error(paymentMessage(result.error));
         id = result.paymentIntent.id;
         setPaidId(id);
       }
