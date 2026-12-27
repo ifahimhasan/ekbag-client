@@ -24,7 +24,7 @@ export function Note({ tone, children, alert, className }: Props) {
       className={cn('flex items-start gap-2.5 rounded-[14px] px-3.5 py-3 text-[15px] leading-snug', classes, className)}
     >
       <Icon size={19} className="mt-0.5 shrink-0" aria-hidden />
-      <div>{children}</div>
+      <div className="min-w-0 wrap-anywhere">{children}</div>
     </div>
   );
 }
