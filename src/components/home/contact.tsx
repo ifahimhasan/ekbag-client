@@ -16,7 +16,7 @@ const schema = z.object({
 });
 
 export function Contact() {
-  const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '01700-000000';
+  const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '01301-493903';
   const { register, handleSubmit, reset, formState } = useForm({
     resolver: zodResolver(schema),
     defaultValues: { name: '', email: '', message: '' },
