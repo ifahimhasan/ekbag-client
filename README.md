@@ -2,8 +2,12 @@
 
 A blood donation app for Bangladesh. People who need blood post a request, and donors nearby answer it. "Ek bag" (এক ব্যাগ) means one bag, the words people use to ask for blood.
 
-- **Live site:** ADD_YOUR_CLIENT_LINK
-- **Server code:** ADD_YOUR_SERVER_REPO_LINK
+- **Live site:** https://ekbag-client.vercel.app
+- **Server code:** https://github.com/ifahimhasan/ekbag-server
+
+## Try it
+
+The login page has one button each for a sample donor, volunteer and admin, so every role can be opened with one click. Payments run in Stripe test mode, so no real money moves.
 
 ## Features
 
@@ -49,7 +53,7 @@ Next.js (App Router), TypeScript and Tailwind CSS, with shadcn style components.
 
 ## Run it on your computer
 
-You need Node.js 22 and [the server](ADD_YOUR_SERVER_REPO_LINK) running on port 5000.
+You need Node.js 22 and [the server](https://github.com/ifahimhasan/ekbag-server) running on port 5000.
 
 ```bash
 npm install
